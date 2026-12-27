@@ -1,19 +1,27 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 export default function App() {
   const [tasks, setTasks] = useState([
-    { id: 1, title: "Перше завдання", done: false },
-    { id: 2, title: "Друге завдання", done: true },
-  ]);
-  const [title, setTitle] = useState("");
+    { id: 1, title: 'Перше завдання', done: false },
+    { id: 2, title: 'Друге завдання', done: true },
+  ])
+  const [title, setTitle] = useState('')
 
   function addTask(e) {
-    e.preventDefault();
-    const text = title.trim();
-    if (!text) return;
-    setTasks([...tasks, { id: Date.now(), title: text, done: false }]);
-    setTitle("");
- }
+    e.preventDefault()
+    const text = title.trim()
+    if (!text) return
+    setTasks([...tasks, { id: Date.now(), title: text, done: false }])
+    setTitle('')
+  }
+
+  function toggleTask(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, done: !task.done } : task,
+      ),
+    )
+  }
 
   return (
     <div>
@@ -28,9 +36,20 @@ export default function App() {
       </form>
       <ul>
         {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <li key={task.id}>
+            <input
+              type="checkbox"
+              checked={task.done}
+              onChange={() => toggleTask(task.id)}
+            />
+            <span
+              style={{ textDecoration: task.done ? 'line-through' : 'none' }}
+            >
+              {task.title}
+            </span>
+          </li>
         ))}
       </ul>
     </div>
-  );
+  )
 }
