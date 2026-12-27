@@ -23,6 +23,10 @@ export default function App() {
     )
   }
 
+  function deleteTask(id) {
+    setTasks(tasks.filter((task) => task.id !== id))
+  } 
+  
   return (
     <div>
       <h1>Трекер завдань</h1>
@@ -47,6 +51,11 @@ export default function App() {
             >
               {task.title}
             </span>
+            <button
+              type="button"
+              onClick={() => deleteTask(task.id)}
+            >Видалити
+            </button>
           </li>
         ))}
       </ul>
